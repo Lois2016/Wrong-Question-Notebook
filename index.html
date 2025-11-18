@@ -1,0 +1,1102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #181a1f; -webkit-text-stroke: #181a1f; background-color: #ffffff}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #181a1f; -webkit-text-stroke: #181a1f; background-color: #ffffff; min-height: 18.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh-CN"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;数学错题管理V1&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tailwind.config = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>theme: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>extend: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>colors: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>primary: '#4F46E5',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>secondary: '#10B981',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>accent: '#F59E0B',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>danger: '#EF4444',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>neutral: '#64748B',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>fontFamily: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>sans: ['Inter', 'system-ui', 'sans-serif'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style type="text/tailwindcss"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@layer utilities {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.content-auto {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>content-visibility: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.card-shadow {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.transition-custom {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>transition: all 0.3s ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.答题区域 {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>min-height: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>border-bottom: 2px dashed #ccc;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>margin: 0.5rem 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="bg-gray-50 font-sans text-gray-800"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- 导航栏 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;nav class="bg-white shadow-sm sticky top-0 z-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between h-16"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-shrink-0 flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-calculator text-primary text-2xl mr-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xl font-bold text-primary"&gt;数学错题管理V1&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center space-x-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="settingsBtn" class="p-2 rounded-full hover:bg-gray-100 transition-custom"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-cog text-neutral"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="helpBtn" class="p-2 rounded-full hover:bg-gray-100 transition-custom"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-question-circle text-neutral"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- 今日任务卡片（置顶） --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="todayTask" class="bg-white rounded-xl p-6 mb-8 card-shadow border-l-4 border-accent"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-xl font-bold text-gray-800 flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-calendar-check-o text-accent mr-2"&gt;&lt;/i&gt;今日复习任务</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="ml-2 text-sm font-normal bg-accent/10 text-accent px-2 py-1 rounded-full"&gt;艾宾浩斯记忆曲线&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex space-x-2 w-full sm:w-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="exportWordBtn" class="px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-50 transition-custom flex items-center justify-center flex-1 sm:flex-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-file-word-o mr-1"&gt;&lt;/i&gt;导出Word</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="exportPdfBtn" class="px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-50 transition-custom flex items-center justify-center flex-1 sm:flex-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-file-pdf-o mr-1 text-danger"&gt;&lt;/i&gt;导出PDF</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="font-semibold text-gray-700 mb-3 flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="inline-block w-6 h-6 rounded-full bg-accent/20 text-accent text-center mr-2 text-sm"&gt;1&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>变体题目（&lt;span id="variantCountDisplay"&gt;6&lt;/span&gt;道）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="variantProblems" class="space-y-4 pl-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- 变体题目将动态生成 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="font-semibold text-gray-700 mb-3 flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="inline-block w-6 h-6 rounded-full bg-accent/20 text-accent text-center mr-2 text-sm"&gt;2&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>小数除法计算题（&lt;span id="divisionCountDisplay"&gt;5&lt;/span&gt;道）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="divisionProblems" class="space-y-4 pl-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- 除法题目将动态生成 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- 上传区域 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl p-6 mb-8 card-shadow"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa fa-upload text-primary mr-2"&gt;&lt;/i&gt;上传错题照片</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="uploadArea" class="border-2 border-dashed border-gray-300 rounded-lg p-6 sm:p-8 text-center hover:border-primary transition-custom cursor-pointer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="file" id="photoUpload" accept="image/*" capture="camera" class="hidden" multiple&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa fa-camera text-4xl text-gray-400 mb-3"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-600 mb-2"&gt;点击或拖拽照片到此处上传&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-400 text-sm mb-4"&gt;支持JPG、PNG格式，自动识别红笔标记的错题&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-wrap gap-3 justify-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="browseBtn" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-custom flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-image mr-1"&gt;&lt;/i&gt;从相册选择</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="cameraBtn" class="px-4 py-2 bg-white border border-primary text-primary rounded-lg hover:bg-primary/5 transition-custom flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-camera mr-1"&gt;&lt;/i&gt;拍照上传</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="previewContainer" class="mt-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- 照片预览会在这里动态生成 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 flex justify-end"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="processBtn" class="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-custom hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-magic mr-1"&gt;&lt;/i&gt;处理选中的照片</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- 错题库 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl p-6 mb-8 card-shadow"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-xl font-bold text-gray-800 flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-database text-primary mr-2"&gt;&lt;/i&gt;错题题库</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="ml-2 text-sm font-normal bg-gray-100 text-gray-600 px-2 py-1 rounded-full" id="totalQuestions"&gt;0道错题&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="relative w-full sm:w-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="searchInput" placeholder="搜索题目或知识点..." class="w-full sm:w-64 pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- 筛选条件 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-wrap gap-3 mb-6 pb-4 border-b border-gray-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="knowledgeFilter" class="px-3 py-1.5 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value=""&gt;所有知识点&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="一年级上册"&gt;一年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="一年级下册"&gt;一年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="二年级上册"&gt;二年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="二年级下册"&gt;二年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="三年级上册"&gt;三年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="三年级下册"&gt;三年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="四年级上册"&gt;四年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="四年级下册"&gt;四年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="五年级上册"&gt;五年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="五年级下册"&gt;五年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="六年级上册"&gt;六年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="六年级下册"&gt;六年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="reasonFilter" class="px-3 py-1.5 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value=""&gt;所有错误原因&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="概念不清"&gt;概念不清&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="计算错误"&gt;计算错误&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="审题不清"&gt;审题不清&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="方法错误"&gt;方法错误&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="粗心大意"&gt;粗心大意&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="resetFilterBtn" class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-custom"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>重置筛选</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- 错题列表 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="wrongProblemList" class="space-y-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- 错题项将动态生成 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="text-center py-12 text-gray-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-file-text-o text-4xl mb-3"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;还没有错题，上传照片添加吧&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- 分页 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="mt-8 flex justify-center" id="pagination" style="display: none;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;nav class="inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="sr-only"&gt;上一页&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-chevron-left"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" aria-current="page" class="z-10 bg-primary text-white relative inline-flex items-center px-4 py-2 border border-primary text-sm font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>1</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>2</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="sr-only"&gt;下一页&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-chevron-right"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/nav&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- 记忆曲线设置模态框 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="settingsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl p-6 max-w-md w-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold text-gray-800"&gt;复习设置&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="closeSettingsBtn" class="text-gray-500 hover:text-gray-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-times"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;form id="settingsForm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-2"&gt;复习时间线（天）&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-wrap gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="day1" value="1" min="1" class="w-16 px-2 py-1.5 border border-gray-300 rounded text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="mx-1"&gt;天&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="day2" value="2" min="1" class="w-16 px-2 py-1.5 border border-gray-300 rounded text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="mx-1"&gt;天&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="day3" value="5" min="1" class="w-16 px-2 py-1.5 border border-gray-300 rounded text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="mx-1"&gt;天&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="day4" value="15" min="1" class="w-16 px-2 py-1.5 border border-gray-300 rounded text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="mx-1"&gt;天&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="day5" value="30" min="1" class="w-16 px-2 py-1.5 border border-gray-300 rounded text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="mx-1"&gt;天&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;每日变体题目数量&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="variantCount" value="6" min="1" max="20" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;每日小数除法题目数量&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="divisionCount" value="5" min="1" max="20" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-end"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button type="button" id="cancelSettingsBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 mr-2"&gt;取消&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"&gt;保存设置&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- 帮助模态框 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="helpModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold text-gray-800"&gt;使用帮助&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="closeHelpBtn" class="text-gray-500 hover:text-gray-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-times"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-4 text-gray-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-gray-800 mb-1"&gt;1. 上传错题照片&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;点击"从相册选择"或"拍照上传"按钮，系统会自动识别用红笔标记（圈起来、打叉或标注"错"）的错题。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-gray-800 mb-1"&gt;2. 错题管理&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;系统会整理识别到的错题，包含题目描述、考核知识点、错误原因等信息。您可以编辑或删除错题。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-gray-800 mb-1"&gt;3. 苏格拉底提问&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;系统会针对每道错题生成引导式提问，帮助孩子独立思考并找到正确答案。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-gray-800 mb-1"&gt;4. 举一反三&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;每道错题会生成3道类似题目，带答题空间，帮助孩子巩固知识点。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-gray-800 mb-1"&gt;5. 复习任务&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;系统基于艾宾浩斯记忆曲线生成每日任务，可导出为Word或PDF打印练习。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-gray-800 mb-1"&gt;6. 个性化设置&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;点击右上角设置按钮，可调整复习时间线、每日题目数量等参数。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- 编辑错题模态框 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold text-gray-800"&gt;编辑错题&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="closeEditBtn" class="text-gray-500 hover:text-gray-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-times"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;form id="editForm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="hidden" id="editId"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;错题原题描述&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;textarea id="editText" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;考核知识点（北师大课本）&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;select id="editKnowledge" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="一年级上册"&gt;一年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="一年级下册"&gt;一年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="二年级上册"&gt;二年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="二年级下册"&gt;二年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="三年级上册"&gt;三年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="三年级下册"&gt;三年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="四年级上册"&gt;四年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="四年级下册"&gt;四年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="五年级上册"&gt;五年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="五年级下册"&gt;五年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="六年级上册"&gt;六年级上册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="六年级下册"&gt;六年级下册&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;错误原因&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;select id="editReason" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="概念不清"&gt;概念不清&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="计算错误"&gt;计算错误&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="审题不清"&gt;审题不清&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="方法错误"&gt;方法错误&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="粗心大意"&gt;粗心大意&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;苏格拉底提问（每行一个问题）&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;textarea id="editSocratic" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="问题1&amp;#10;问题2&amp;#10;问题3"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;举一反三题目（每行一个题目）&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;textarea id="editSimilar" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="题目1&amp;#10;题目2&amp;#10;题目3"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-end"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button type="button" id="cancelEditBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 mr-2"&gt;取消&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"&gt;保存修改&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;footer class="bg-white border-t border-gray-200 py-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col md:flex-row justify-between items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center mb-4 md:mb-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa fa-calculator text-primary text-xl mr-2"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="text-gray-600"&gt;数学错题管理V1&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="text-gray-500 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>© 2023 数学错题管理系统 - 帮助孩子高效学习数学</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 全局变量</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let wrongQuestions = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentEditId = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let reviewDays = [1, 2, 5, 15, 30];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let variantCount = 6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let divisionCount = 5;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// DOM元素</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const uploadArea = document.getElementById('uploadArea');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const photoUpload = document.getElementById('photoUpload');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const browseBtn = document.getElementById('browseBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cameraBtn = document.getElementById('cameraBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const previewContainer = document.getElementById('previewContainer');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const processBtn = document.getElementById('processBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const settingsBtn = document.getElementById('settingsBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const settingsModal = document.getElementById('settingsModal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const closeSettingsBtn = document.getElementById('closeSettingsBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cancelSettingsBtn = document.getElementById('cancelSettingsBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const settingsForm = document.getElementById('settingsForm');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const helpBtn = document.getElementById('helpBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const helpModal = document.getElementById('helpModal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const closeHelpBtn = document.getElementById('closeHelpBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const exportWordBtn = document.getElementById('exportWordBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const exportPdfBtn = document.getElementById('exportPdfBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const searchInput = document.getElementById('searchInput');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const knowledgeFilter = document.getElementById('knowledgeFilter');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const reasonFilter = document.getElementById('reasonFilter');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const resetFilterBtn = document.getElementById('resetFilterBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const wrongProblemList = document.getElementById('wrongProblemList');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalQuestions = document.getElementById('totalQuestions');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const pagination = document.getElementById('pagination');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const variantCountDisplay = document.getElementById('variantCountDisplay');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const divisionCountDisplay = document.getElementById('divisionCountDisplay');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const variantProblems = document.getElementById('variantProblems');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const divisionProblems = document.getElementById('divisionProblems');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const editModal = document.getElementById('editModal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const closeEditBtn = document.getElementById('closeEditBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cancelEditBtn = document.getElementById('cancelEditBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const editForm = document.getElementById('editForm');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 初始化</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 从本地存储加载数据</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadFromLocalStorage();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 生成今日任务</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateTodayTask();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 更新错题库显示</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateWrongProblemList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 从本地存储加载数据</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function loadFromLocalStorage() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const savedQuestions = localStorage.getItem('wrongQuestions');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const savedSettings = localStorage.getItem('reviewSettings');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (savedQuestions) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>wrongQuestions = JSON.parse(savedQuestions);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (savedSettings) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const settings = JSON.parse(savedSettings);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>reviewDays = settings.reviewDays || [1, 2, 5, 15, 30];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>variantCount = settings.variantCount || 6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>divisionCount = settings.divisionCount || 5;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 更新设置表单</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('day1').value = reviewDays[0] || 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('day2').value = reviewDays[1] || 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('day3').value = reviewDays[2] || 5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('day4').value = reviewDays[3] || 15;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('day5').value = reviewDays[4] || 30;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('variantCount').value = variantCount;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('divisionCount').value = divisionCount;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 更新显示</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>variantCountDisplay.textContent = variantCount;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>divisionCountDisplay.textContent = divisionCount;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 保存数据到本地存储</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function saveToLocalStorage() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>localStorage.setItem('wrongQuestions', JSON.stringify(wrongQuestions));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const settings = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>reviewDays,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>variantCount,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>divisionCount</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>localStorage.setItem('reviewSettings', JSON.stringify(settings));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 上传区域点击事件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>uploadArea.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>photoUpload.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 浏览按钮点击事件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>browseBtn.addEventListener('click', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.stopPropagation();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>photoUpload.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 相机按钮点击事件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>cameraBtn.addEventListener('click', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.stopPropagation();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 触发相机拍摄</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>photoUpload.setAttribute('capture', 'camera');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>photoUpload.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 重置属性，下次可以选择相册</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>photoUpload.removeAttribute('capture');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 100);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 处理文件上传</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>photoUpload.addEventListener('change', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const files = e.target.files;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (files.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>previewContainer.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>processBtn.classList.remove('hidden');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 显示预览</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Array.from(files).forEach((file) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const reader = new FileReader();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>reader.onload = (event) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// 检查是否已存在相同的预览</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>const existingItems = previewContainer.querySelectorAll('img');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>let isDuplicate = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>existingItems.forEach(item =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>if (item.src === event.target.result) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>isDuplicate = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>if (!isDuplicate) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>const previewItem = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>previewItem.className = 'relative group';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>previewItem.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;img src="${event.target.result}" alt="错题预览" class="w-full h-32 object-cover rounded-lg border border-gray-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;button class="absolute top-2 right-2 bg-white bg-opacity-80 p-1.5 rounded-full text-gray-500 hover:text-danger transition-custom opacity-0 group-hover:opacity-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa fa-times"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>previewContainer.appendChild(previewItem);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>// 添加删除预览图片的事件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>const deleteBtn = previewItem.querySelector('button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>deleteBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>previewItem.remove();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>if (previewContainer.children.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>processBtn.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>reader.readAsDataURL(file);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 处理照片按钮点击事件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>processBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 模拟处理过程</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>processBtn.innerHTML = '&lt;i class="fa fa-spinner fa-spin mr-1"&gt;&lt;/i&gt;处理中...';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>processBtn.disabled = true;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 获取所有预览图片</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const previewImages = previewContainer.querySelectorAll('img');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const imageSources = Array.from(previewImages).map(img =&gt; img.src);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 模拟识别到的错题（实际应用中这里会调用OCR和图像识别API）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>imageSources.forEach((src, index) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// 生成示例错题数据</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const questionTypes = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>text: "一个长方形的长是12米，宽是5米，它的面积是多少平方米？",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>knowledge: "三年级下册",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>reason: "概念不清",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>socratic: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"你能回忆一下长方形面积的计算公式吗？",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"题目中的长和宽分别是多少？",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"你之前的计算过程中，用对公式了吗？",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"如果用周长公式计算，结果会和面积一样吗？为什么？"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>similar: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>`一个长方形长${10 + index}厘米，宽${5 + index}厘米，面积是多少？`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>`正方形边长${8 + index}分米，面积是多少？`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>`长方形面积${80 + index*10}平方米，长${10 + index}米，宽是多少？`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>text: "计算：368 ÷ 16 = ?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>knowledge: "四年级上册",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>reason: "计算错误",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>socratic: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"三位数除以两位数时，如何判断商是几位数？",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"被除数的前两位和除数比较，哪个更大？",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"这道题的商应该是几位数呢？",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>"试商时，16乘以多少最接近36但不超过36？"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>similar: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>`${400 + index*20} ÷ ${12 + index} =`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>`${500 + index*30} ÷ ${15 + index} =`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>`${600 + index*40} ÷ ${18 + index} =`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const randomType = questionTypes[Math.floor(Math.random() * questionTypes.length)];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// 添加到错题库</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>wrongQuestions.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>id: Date.now() + index,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>text: randomType.text,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>knowledge: randomType.knowledge,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>reason: randomType.reason,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>socratic: randomType.socratic,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>similar: randomType.similar,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>photo: src,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>createdAt: new Date().toISOString()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 保存数据</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>saveToLocalStorage();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 处理完成</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>processBtn.innerHTML = '&lt;i class="fa fa-check mr-1"&gt;&lt;/i&gt;处理完成';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>processBtn.classList.remove('bg-primary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>processBtn.classList.add('bg-secondary');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 清空预览</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>previewContainer.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>previewContainer.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>processBtn.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>processBtn.innerHTML = '&lt;i class="fa fa-magic mr-1"&gt;&lt;/i&gt;处理选中的照片';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>processBtn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>processBtn.classList.remove('bg-secondary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>processBtn.classList.add('bg-primary');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// 更新显示</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>updateWrongProblemList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>generateTodayTask();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}, 1500);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 2000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 更新错题库显示</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateWrongProblemList() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 更新总数</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>totalQuestions.textContent = `${wrongQuestions.length}道错题`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (wrongQuestions.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>wrongProblemList.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-12 text-gray-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-file-text-o text-4xl mb-3"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;还没有错题，上传照片添加吧&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>pagination.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 显示分页</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>pagination.style.display = 'flex';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 应用筛选</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const searchTerm = searchInput.value.toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const knowledge = knowledgeFilter.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const reason = reasonFilter.value;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let filteredQuestions = wrongQuestions;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (searchTerm) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filteredQuestions = filteredQuestions.filter(q =&gt;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>q.text.toLowerCase().includes(searchTerm) ||<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>q.knowledge.toLowerCase().includes(searchTerm) ||</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>q.reason.toLowerCase().includes(searchTerm)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (knowledge) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filteredQuestions = filteredQuestions.filter(q =&gt; q.knowledge === knowledge);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (reason) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filteredQuestions = filteredQuestions.filter(q =&gt; q.reason === reason);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (filteredQuestions.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>wrongProblemList.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-12 text-gray-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa fa-search text-4xl mb-3"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;没有找到匹配的错题&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 生成错题列表HTML</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>wrongProblemList.innerHTML = filteredQuestions.map(question =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="border border-gray-100 rounded-lg overflow-hidden hover:shadow-md transition-custom"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 sm:p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap justify-between items-start gap-3 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex flex-wrap items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="bg-primary/10 text-primary text-sm font-medium px-2.5 py-0.5 rounded-full"&gt;序号: ${question.id % 1000}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="bg-secondary/10 text-secondary text-sm font-medium px-2.5 py-0.5 rounded-full"&gt;${question.knowledge}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>${new Date(question.createdAt).toLocaleDateString()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex space-x-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;button class="edit-btn p-1.5 text-gray-500 hover:text-primary transition-custom" title="编辑" data-id="${question.id}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa fa-pencil"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;button class="delete-btn p-1.5 text-gray-500 hover:text-danger transition-custom" title="删除" data-id="${question.id}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa fa-trash"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- 错题照片 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-semibold text-gray-800 mb-1"&gt;错题照片&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="w-full max-w-xs"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;img src="${question.photo}" alt="错题照片" class="rounded-lg border border-gray-200 w-full h-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-semibold text-gray-800 mb-1"&gt;错题原题描述&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-700"&gt;${question.text}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-semibold text-gray-800 mb-1"&gt;考核知识点&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-700"&gt;北师大版${question.knowledge} - 数学知识点&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-semibold text-gray-800 mb-1"&gt;错误原因&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-700"&gt;${question.reason}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-semibold text-gray-800 mb-1"&gt;苏格拉底提问&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;ul class="list-disc list-inside text-gray-700 space-y-1 pl-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>${question.socratic.map(q =&gt; `&lt;li&gt;${q}&lt;/li&gt;`).join('')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-semibold text-gray-800 mb-1"&gt;举一反三&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="space-y-3 text-gray-700 pl-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>${question.similar.map((q, idx) =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;div class="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                            </span>&lt;span class="font-medium mr-2"&gt;${idx + 1}.&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                            </span>&lt;p&gt;${q}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;div class="答题区域 ml-6"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>`).join('')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`).join('');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 添加编辑和删除事件监听</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.edit-btn').forEach(btn =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const id = parseInt(btn.getAttribute('data-id'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>openEditModal(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.delete-btn').forEach(btn =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const id = parseInt(btn.getAttribute('data-id'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (confirm('确定要删除这道错题吗？')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>deleteQuestion(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 打开编辑模态框</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function openEditModal(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const question = wrongQuestions.find(q =&gt; q.id === id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!question) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentEditId = id;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 填充表单</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('editId').value = id;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('editText').value = question.text;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('editKnowledge').value = question.knowledge;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('editReason').value = question.reason;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('editSocratic').value = question.socratic.join('\n');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('editSimilar').value = question.similar.join('\n');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 显示模态框</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>editModal.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 删除错题</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function deleteQuestion(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>wrongQuestions = wrongQuestions.filter(q =&gt; q.id !== id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>saveToLocalStorage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateWrongProblemList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateTodayTask();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 生成今日任务</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function generateTodayTask() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 清空现有任务</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>variantProblems.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>divisionProblems.innerHTML = '';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 收集所有需要复习的错题的举一反三题目</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const today = new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let reviewQuestions = [];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>wrongQuestions.forEach(question =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const createdAt = new Date(question.createdAt);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 检查是否是复习日</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>for (const day of reviewDays) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const reviewDate = new Date(createdAt);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>reviewDate.setDate(createdAt.getDate() + day);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// 简化判断：日期相同（忽略时间）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (reviewDate.toDateString() === today.toDateString()) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>reviewQuestions.push(...question.similar);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>break;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 如果没有足够的变体题，随机补充一些</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (reviewQuestions.length &lt; variantCount) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 从所有错题中随机补充</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const allSimilarQuestions = wrongQuestions.flatMap(q =&gt; q.similar);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>while (reviewQuestions.length &lt; variantCount &amp;&amp; allSimilarQuestions.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const randomIdx = Math.floor(Math.random() * allSimilarQuestions.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>reviewQuestions.push(allSimilarQuestions[randomIdx]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// 移除已选的，避免重复</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>allSimilarQuestions.splice(randomIdx, 1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 限制变体题数量</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const finalVariantQuestions = reviewQuestions.slice(0, variantCount);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 生成小数除法题</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const divisionQuestions = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; divisionCount; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 生成三位数（可带一位小数）除以两位数</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const dividend = Math.round((100 + Math.random() * 899) * 10) / 10;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const divisor = Math.floor(10 + Math.random() * 90);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>divisionQuestions.push(`${dividend} ÷ ${divisor} =`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 显示变体题</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>finalVariantQuestions.forEach((q, idx) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const div = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.className = 'flex items-start';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="text-accent font-semibold mr-2"&gt;${idx + 1}.&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;${q}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>variantProblems.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 显示除法题</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>divisionQuestions.forEach((q, idx) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const div = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.className = 'flex items-start';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="text-accent font-semibold mr-2"&gt;${idx + 1}.&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p&gt;${q}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>divisionProblems.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 导出为PDF</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>exportPdfBtn.addEventListener('click', async () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const { jsPDF } = window.jspdf;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const doc = new jsPDF('p', 'mm', 'a4');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 获取任务区域</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const taskElement = document.getElementById('todayTask');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 转换为图片</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>await html2canvas(taskElement, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scale: 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>useCORS: true,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>logging: false</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}).then(canvas =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const imgData = canvas.toDataURL('image/jpeg', 0.95);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const imgWidth = 210; // A4宽度</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const imgHeight = canvas.height * imgWidth / canvas.width;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>doc.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>doc.save(`数学复习任务_${new Date().toLocaleDateString().replace(/\//g, '-')}.pdf`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 导出为Word（模拟）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>exportWordBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 创建一个Blobs模拟Word文件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const content = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>今日复习任务</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>1. 变体题目（${variantCount}道）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>${Array.from(variantProblems.children).map((el, idx) =&gt; `${idx + 1}. ${el.textContent.trim()}`).join('\n')}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>2. 小数除法计算题（${divisionCount}道）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>${Array.from(divisionProblems.children).map((el, idx) =&gt; `${idx + 1}. ${el.textContent.trim()}`).join('\n')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const blob = new Blob(['\ufeff', content], { type: 'application/msword' });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const url = URL.createObjectURL(blob);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const a = document.createElement('a');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>a.href = url;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>a.download = `数学复习任务_${new Date().toLocaleDateString().replace(/\//g, '-')}.doc`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.body.appendChild(a);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>a.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.body.removeChild(a);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>URL.revokeObjectURL(url);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 设置模态框控制</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>settingsBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>settingsModal.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>closeSettingsBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>settingsModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>cancelSettingsBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>settingsModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>settingsForm.addEventListener('submit', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 保存设置</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>reviewDays = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>parseInt(document.getElementById('day1').value),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>parseInt(document.getElementById('day2').value),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>parseInt(document.getElementById('day3').value),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>parseInt(document.getElementById('day4').value),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>parseInt(document.getElementById('day5').value)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>variantCount = parseInt(document.getElementById('variantCount').value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>divisionCount = parseInt(document.getElementById('divisionCount').value);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 更新显示</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>variantCountDisplay.textContent = variantCount;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>divisionCountDisplay.textContent = divisionCount;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 保存到本地存储</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>saveToLocalStorage();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 重新生成今日任务</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateTodayTask();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 关闭模态框</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>settingsModal.classList.add('hidden');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 提示</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>alert('设置已保存！');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 帮助模态框控制</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>helpBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>helpModal.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>closeHelpBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>helpModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 编辑模态框控制</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>closeEditBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>editModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>cancelEditBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>editModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>editForm.addEventListener('submit', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (currentEditId === null) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 找到要编辑的错题</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const index = wrongQuestions.findIndex(q =&gt; q.id === currentEditId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (index === -1) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 更新数据</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>wrongQuestions[index] = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>...wrongQuestions[index],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>text: document.getElementById('editText').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>knowledge: document.getElementById('editKnowledge').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>reason: document.getElementById('editReason').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>socratic: document.getElementById('editSocratic').value.split('\n').filter(q =&gt; q.trim() !== ''),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>similar: document.getElementById('editSimilar').value.split('\n').filter(q =&gt; q.trim() !== '')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 保存并更新显示</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>saveToLocalStorage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateWrongProblemList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateTodayTask();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 关闭模态框</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>editModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 筛选功能</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>searchInput.addEventListener('input', updateWrongProblemList);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>knowledgeFilter.addEventListener('change', updateWrongProblemList);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>reasonFilter.addEventListener('change', updateWrongProblemList);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resetFilterBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>searchInput.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>knowledgeFilter.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>reasonFilter.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateWrongProblemList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 阻止上传区域的拖拽默认行为</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uploadArea.addEventListener(eventName, preventDefaults, false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function preventDefaults(e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.stopPropagation();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 高亮拖拽区域</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['dragenter', 'dragover'].forEach(eventName =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uploadArea.addEventListener(eventName, highlight, false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['dragleave', 'drop'].forEach(eventName =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uploadArea.addEventListener(eventName, unhighlight, false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function highlight() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uploadArea.classList.add('border-primary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uploadArea.classList.add('bg-primary/5');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function unhighlight() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uploadArea.classList.remove('border-primary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uploadArea.classList.remove('bg-primary/5');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 处理拖放文件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>uploadArea.addEventListener('drop', handleDrop, false);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function handleDrop(e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const dt = e.dataTransfer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const files = dt.files;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (files.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 将拖放的文件赋值给文件输入框</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const dataTransfer = new DataTransfer();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Array.from(files).forEach(file =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>dataTransfer.items.add(file);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>photoUpload.files = dataTransfer.files;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 触发change事件处理文件</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const event = new Event('change');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>photoUpload.dispatchEvent(event);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
